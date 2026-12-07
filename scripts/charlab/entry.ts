@@ -1,0 +1,10 @@
+import { Pen, bodyFront, Outfit } from "../../src/videos/bridge/toon";
+const TAI: Outfit = { jacket: "#1f3a7a", pants: "#3e4047", boots: "#2a2b30", skin: "#c99067", hat: "hair", hair: "#141418", build: "muscle", sleeveless: true };
+const BARE: Outfit = { ...TAI, bare: true, jacket: "#c99067" };
+const BRICK: Outfit = { jacket: "#e8782a", pants: "#26304d", boots: "#2a2b30", skin: "#f5c9a0", hat: null, build: "muscle", sleeveless: true, moustache: "#b8471c" };
+const NORMAL: Outfit = { jacket: "#1f3a7a", pants: "#3e4047", boots: "#2a2b30", skin: "#c99067", hat: "hair", hair: "#141418" };
+const list: [Outfit, any][] = [[NORMAL, { mode: "stand", expr: "neutral" }], [TAI, { mode: "stand", expr: "stern" }], [BARE, { mode: "stroll", phase: 0.2, expr: "grin" }], [BRICK, { mode: "stand", expr: "laugh", wave: 1 }]];
+const c = document.createElement("canvas"); c.width = 2400; c.height = 1000; document.body.appendChild(c);
+const g = c.getContext("2d")!; g.fillStyle = "#9fd3e8"; g.fillRect(0, 0, 2400, 1000);
+list.forEach(([o, opt], i) => { g.save(); g.translate(i * 600, 0); bodyFront(new Pen(g), o, { light: -2.2, seed: 3 + i, ...opt }); g.restore(); });
+(window as any).DONE = true;

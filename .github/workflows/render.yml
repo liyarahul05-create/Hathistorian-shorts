@@ -1,0 +1,40 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      comp: { description: "Composition id", default: "BridgeShort540" }
+      frames: { description: "Frames to render (1800 = 1 min at 30 fps)", default: "1800" }
+      height: { description: "Final height (480 / 720 / 1080)", default: "480" }
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libpango-1.0-0 libcairo2 libasound2t64 || true
+      - name: Render chunk (retry once if the page crashes)
+        env: { COMP: "${{ inputs.comp }}", FRAMES: "${{ inputs.frames }}" }
+        run: node scripts/render-chunk.mjs ${{ matrix.i }} 20 chunk.mp4 || node scripts/render-chunk.mjs ${{ matrix.i }} 20 chunk.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: ignore }
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Join chunks
+        run: |
+          for i in $(seq 0 19); do f=parts/chunk-$i/chunk.mp4; [ -f "$f" ] && echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          H=${{ inputs.height }}
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -an -vf "scale=-2:$H:flags=lanczos" -c:v libx264 -crf 20 -pix_fmt yuv420p -movflags +faststart video.mp4
+          ffprobe -v error -show_entries stream=width,height:format=duration -of csv=p=0 video.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: video.mp4 }
