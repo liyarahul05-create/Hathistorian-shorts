@@ -1,0 +1,27 @@
+import * as W from './world.js';import {T,V,clamp,mix,ss,olU} from './lib.js';
+const QP=new URLSearchParams(location.search);const h=+(QP.get('h')??1080),w=h==480?854:h*16/9,fps=24,K=h/1080;
+const gl=document.createElement('canvas');const R=new T.WebGLRenderer({canvas:gl,antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setSize(w,h,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.info.autoReset=false;
+const cam=new T.PerspectiveCamera(35,w/h,.04,220);cam.layers.enable(1);const rc=new T.PerspectiveCamera();rc.layers.set(0);W.sun.layers.enable(1);W.hemi.layers.enable(1);
+const rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:4});rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);
+const b1=new T.WebGLRenderTarget(480,270,{type:T.HalfFloatType}),b2=b1.clone(),b3=b1.clone();
+const fsv=`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`;const q=new T.Mesh(new T.PlaneGeometry(2,2));q.frustumCulled=false;const qs=new T.Scene();qs.add(q);const qc=new T.Camera();
+const bl=new T.ShaderMaterial({uniforms:{t:{value:null},d:{value:new T.Vector2()}},vertexShader:fsv,fragmentShader:`varying vec2 u;uniform sampler2D t;uniform vec2 d;void main(){vec4 s=vec4(0);float w=0.;for(int i=-6;i<=6;i++){float g=exp(-float(i*i)/16.);s+=texture2D(t,u+d*float(i))*g;w+=g;}gl_FragColor=s/w;}`});
+const pr=new T.ShaderMaterial({uniforms:{t:{value:rt.texture},z:{value:rt.depthTexture},f:{value:3},nr:{value:.04}},vertexShader:fsv,fragmentShader:`varying vec2 u;uniform sampler2D t,z;uniform float f,nr;void main(){float d=texture2D(z,u).x*2.-1.;d=2.*nr*220./(220.+nr-d*(220.-nr));float w=smoothstep(f*1.04,f*1.22,d)+.0015;gl_FragColor=vec4(texture2D(t,u).rgb*w,w);}`});
+const po=new T.ShaderMaterial({uniforms:{t:{value:rt.texture},z:{value:rt.depthTexture},b:{value:null},f:{value:3},r:{value:4},a:{value:1},nr:{value:.04},sat:{value:1.06},ex:{value:1},vg:{value:.32},sd:{value:0},tint:{value:new T.Color(1,1,1)}},vertexShader:fsv,fragmentShader:`varying vec2 u;uniform sampler2D t,z,b;uniform float f,r,a,nr,sat,ex,vg,sd;uniform vec3 tint;
+ float lz(vec2 p){float d=texture2D(z,p).x*2.-1.;return 2.*nr*220./(220.+nr-d*(220.-nr));}
+ void main(){float d=lz(u);float c=d>f?smoothstep(f*1.12,f+r,d):0.;vec3 s=texture2D(t,u).rgb;vec4 B4=texture2D(b,u);vec3 B=B4.rgb/max(B4.a,1e-4);s=mix(s,B,c*a);s+=max(B-.85,0.)*.45*c;s*=ex*tint;float l=dot(s,vec3(.3,.59,.11));s=mix(vec3(l),s,sat);s=mix(s,s*vec3(.93,.95,1.12),1.-smoothstep(.0,.45,l));vec2 v=u-.5;s*=1.-vg*smoothstep(.25,.85,length(v*vec2(1.15,1.)));s=clamp(s,0.,1.);s=mix(s*12.92,1.055*pow(s,vec3(1./2.4))-.055,step(.0031,s));
+ s+=(fract(sin(dot(u*vec2(1920,1080)+sd,vec2(12.9898,78.233)))*43758.5)-.5)*.018;gl_FragColor=vec4(s,1.);}`});
+const pass=(m,o)=>{q.material=m;R.setRenderTarget(o);R.render(qs,qc)};
+export const C=document.createElement('canvas');C.width=w;C.height=h;document.body.append(C);const x=C.getContext('2d');
+x.scale(w/1920,h/1080);const {shot}=await import('./'+(QP.get('s')??'shots')+'.js');
+export function frame(t){const S=shot(t,x);const c=S.cam;cam.fov=c.fov;cam.near=c.near??.04;cam.position.set(...c.p);cam.up.set(Math.sin(c.roll??0),Math.cos(c.roll??0),0);cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld();olU.k.value=Math.tan(c.fov*Math.PI/360)/Math.tan(35*Math.PI/360)*(S.ol??1);
+ const Lt=S.L??{};W.sun.color.set(Lt.c??'#ffe2b8');W.sun.intensity=Lt.i??3;W.hemi.color.set(Lt.h??'#b9b4ee');W.hemi.groundColor.set(Lt.g??'#8a6a86');W.hemi.intensity=Lt.hi??1.75;W.scene.fog.near=Lt.fn??14;W.scene.fog.far=Lt.ff??85;R.setClearColor(Lt.bg??'#241a33',1);const f=S.sh??[0,0,0];W.sun.target.position.set(...f);const D=S.sd??[7,13,11];W.sun.position.set(f[0]+D[0],f[1]+D[1],f[2]+D[2]);const e=S.shR??8;const sc=W.sun.shadow.camera;if(sc.right!=e){sc.left=sc.bottom=-e;sc.right=sc.top=e;sc.updateProjectionMatrix()}
+ if(!S.card){if(S.refl!==false){rc.projectionMatrix.copy(cam.projectionMatrix);rc.position.set(c.p[0],-c.p[1],c.p[2]);rc.up.set(0,-1,0);rc.lookAt(c.l[0],-c.l[1],c.l[2]);rc.updateMatrixWorld();W.RF.mat.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(rc.projectionMatrix).multiply(rc.matrixWorldInverse);
+  W.scene.userData.road.visible=false;R.setRenderTarget(W.RF.rt);R.clear();R.render(W.scene,rc);W.scene.userData.road.visible=true;R.shadowMap.autoUpdate=false}
+ R.setRenderTarget(rt);R.clear();R.render(W.scene,cam);R.shadowMap.autoUpdate=true;
+ pr.uniforms.f.value=S.f??Math.hypot(...c.p.map((a,i)=>a-c.l[i]));pr.uniforms.nr.value=cam.near;pass(pr,b3);bl.uniforms.t.value=b3.texture;bl.uniforms.d.value.set(1.4/480,0);pass(bl,b1);bl.uniforms.t.value=b1.texture;bl.uniforms.d.value.set(0,1.4/270);pass(bl,b2);const k=S.blur??1;bl.uniforms.t.value=b2.texture;bl.uniforms.d.value.set(1.2*k/480,0);pass(bl,b1);bl.uniforms.t.value=b1.texture;bl.uniforms.d.value.set(0,1.2*k/270);pass(bl,b3);
+ const u=po.uniforms;u.b.value=b3.texture;u.f.value=S.f??Math.hypot(...c.p.map((a,i)=>a-c.l[i]));u.r.value=S.r??5;u.a.value=S.dof??1;u.nr.value=cam.near;u.sat.value=S.sat??1.08;u.ex.value=S.ex??1;u.vg.value=S.vg??.32;u.sd.value=(t*24|0)%7;u.tint.value.set(...(S.tint??[1,1,1]));pass(po,null);
+ x.globalAlpha=1;x.globalCompositeOperation='source-over';x.drawImage(gl,0,0,1920,1080)}
+ S.over?.(x);window.info=[R.info.render.calls,R.info.render.triangles];R.info.reset();return C}
+await document.fonts.load('60px Anton');await document.fonts.ready;
+window.grab=(t,qq=.93)=>{frame(t);return C.toDataURL('image/jpeg',qq).slice(23)};window.ready=1;
