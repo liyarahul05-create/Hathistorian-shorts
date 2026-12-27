@@ -8,6 +8,6 @@ with P() as p:
     g=b.new_page(viewport={'width':1920,'height':1080});g.on('pageerror',lambda e:print('ERR',str(e)[:900]));t0=time.time()
     g.goto(f'http://localhost:8123/index.html?s={s}&h={h}',wait_until='commit');g.wait_for_function('window.ready',timeout=600000);print('load',round(time.time()-t0),flush=True)
     N=round(g.evaluate('cuts[cuts.length-1][1]')*F-.4);a,z=N*i//n,N*(i+1)//n
-    e=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(F),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','17','-preset','medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-video_track_timescale','12288','chunk.mp4'],stdin=subprocess.PIPE)
+    e=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(F),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','20','-preset','medium','-g','48','-maxrate','8M','-bufsize','16M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-video_track_timescale','12288','chunk.mp4'],stdin=subprocess.PIPE)
     for f in range(a,z):e.stdin.write(base64.b64decode(g.evaluate(f'grab({f/F+1e-4})')))
     e.stdin.close();assert e.wait()==0;print('frames',a,z,'sec',round(time.time()-t0))
