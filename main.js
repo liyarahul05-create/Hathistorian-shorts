@@ -22,7 +22,7 @@ function draw(t,al){const S=shot(t,x);const c=S.cam;cam.fov=c.fov;cam.near=c.nea
  pr.uniforms.f.value=S.f??Math.hypot(...c.p.map((a,i)=>a-c.l[i]));pr.uniforms.nr.value=cam.near;pass(pr,b3);bl.uniforms.t.value=b3.texture;bl.uniforms.d.value.set(1.4/480,0);pass(bl,b1);bl.uniforms.t.value=b1.texture;bl.uniforms.d.value.set(0,1.4/270);pass(bl,b2);const k=S.blur??1;bl.uniforms.t.value=b2.texture;bl.uniforms.d.value.set(1.2*k/480,0);pass(bl,b1);bl.uniforms.t.value=b1.texture;bl.uniforms.d.value.set(0,1.2*k/270);pass(bl,b3);
  const u=po.uniforms;u.b.value=b3.texture;u.f.value=S.f??Math.hypot(...c.p.map((a,i)=>a-c.l[i]));u.r.value=S.r??5;u.a.value=S.dof??1;u.nr.value=cam.near;u.sat.value=S.sat??1.08;u.ex.value=S.ex??1;u.vg.value=S.vg??.32;u.sd.value=(t*24|0)%7;u.tint.value.set(...(S.tint??[1,1,1]));pass(po,null);
  x.globalAlpha=al;x.globalCompositeOperation='source-over';x.drawImage(gl,0,0,1920,1080);x.globalAlpha=1}return S}
-export function frame(t){const N=MOD.samples?.(t)??1;let S;window.T0=t;for(let k=0;k<N;k++)S=draw(t+k/N*.5/fps,1/(k+1));window.NS=N;window.T0=null;
+export function frame(t){const N=MOD.samples?.(t)??1;let S;window.T0=t;for(let k=0;k<N;k++)S=draw(t+k/N*.38/fps,1/(k+1));window.NS=N;window.T0=null;
  S.over?.(x);window.info=[R.info.render.calls,R.info.render.triangles];R.info.reset();return C}
 await document.fonts.load('60px Anton');await document.fonts.ready;
 window.grab=(t,qq=.93)=>{frame(t);return C.toDataURL('image/jpeg',qq).slice(23)};window.ready=1;

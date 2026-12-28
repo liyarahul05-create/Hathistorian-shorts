@@ -29,7 +29,7 @@ export function smoothN(geo){const p=geo.attributes.position,n=geo.attributes.no
  for(let i=0;i<p.count;i++){const q=m[k(i)],l=Math.hypot(...q)||1;o[i*3]=q[0]/l;o[i*3+1]=q[1]/l;o[i*3+2]=q[2]/l}
  geo.setAttribute('oN',new T.BufferAttribute(o,3));return geo}
 export function M(geo,mat,ol=1,col){if(typeof mat=='string')mat=toon(mat);if(!geo.attributes.color)geo.setAttribute('color',new T.BufferAttribute(new Float32Array(geo.attributes.position.count*3).fill(1),3));for(const q of Array.isArray(mat)?mat:[mat])if(!q.isShaderMaterial)q.vertexColors=true;const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;
- if(ol){if(!geo.attributes.oN)smoothN(geo);const b=new T.Mesh(geo,olMat(ol,col));b.layers.set(1);b.matrixAutoUpdate=false;m.add(b);m.ol=b}return m}
+ if(ol){if(!geo.attributes.oN)smoothN(geo);const b=new T.Mesh(geo,olMat(ol,col??mat.userData?.ol));b.layers.set(1);b.matrixAutoUpdate=false;m.add(b);m.ol=b}return m}
 export const box=(w,h,d)=>new T.BoxGeometry(w,h,d);
 export function at(m,x,y,z,rx=0,ry=0,rz=0){m.position.set(x,y,z);m.rotation.set(rx,ry,rz);return m}
 export function tex(w,h,f,rep){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;return t}
