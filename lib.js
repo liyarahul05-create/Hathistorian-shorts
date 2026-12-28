@@ -10,15 +10,26 @@ const grad=new T.DataTexture(g,64,1,T.RedFormat);grad.minFilter=grad.magFilter=T
 export function toon(c,o={}){const m=new T.MeshToonMaterial({color:c,gradientMap:grad,...(o.map?{map:o.map}:{}),transparent:!!o.transparent,opacity:o.opacity??1,side:o.side??T.FrontSide});
  if(o.glow){m.emissive=new T.Color(0xffffff);m.emissiveMap=o.map;m.emissiveIntensity=o.glow}
  if(o.em){m.emissive=new T.Color(c);m.emissiveIntensity=o.em}
- const rim=o.rim??.0,gl=o.gloss??0,st=o.strand??0,kn=o.knit??0;
- if(rim||gl||st||kn)m.onBeforeCompile=s=>{if(st||kn){s.vertexShader=s.vertexShader.replace('void main() {','varying vec3 vOP;void main() {vOP=position;');s.fragmentShader=s.fragmentShader.replace('void main() {','varying vec3 vOP;void main() {').replace('#include <color_fragment>',`#include <color_fragment>
+ const rim=o.rim??.0,gl=o.gloss??0,st=o.strand??0,kn=o.knit??0,wd=(globalThis.WDT??1)&&!o.nodt?1:0;
+ if(rim||gl||st||kn||wd)m.onBeforeCompile=s=>{if(wd){s.vertexShader=s.vertexShader.replace('void main() {','varying vec3 vWD;varying vec3 vWN;void main() {').replace('#include <project_vertex>',`#include <project_vertex>
+{vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;
+#ifdef USE_INSTANCING
+wq=instanceMatrix*wq;
+#endif
+vWD=(modelMatrix*wq).xyz;vWN=normalize(mat3(modelMatrix)*wn);}`);s.fragmentShader=s.fragmentShader.replace('void main() {',`varying vec3 vWD;varying vec3 vWN;float dH(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float dN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(dH(i),dH(i+vec3(1,0,0)),f.x),mix(dH(i+vec3(0,1,0)),dH(i+vec3(1,1,0)),f.x),f.y),mix(mix(dH(i+vec3(0,0,1)),dH(i+vec3(1,0,1)),f.x),mix(dH(i+vec3(0,1,1)),dH(i+vec3(1,1,1)),f.x),f.y),f.z);}
+void main() {`).replace('#include <color_fragment>',`#include <color_fragment>
+{vec3 P=vWD;float px=length(fwidth(P));float a=dN(P*1.7)*.6+dN(P*5.3+4.)*.4;float q=floor(a*4.+.5)/4.;diffuseColor.rgb*=mix(vec3(.84,.80,.92),vec3(1.12,1.09,1.02),smoothstep(.25,.75,mix(a,q,.55)));
+float g1=dN(P*vec3(31.,27.,31.)),k1=clamp(1.3-px*26.,0.,1.);diffuseColor.rgb*=1.-k1*.13*smoothstep(.60,.72,g1);diffuseColor.rgb*=1.+k1*.10*smoothstep(.70,.80,1.-g1);
+float g2=dN(P*140.),k2=clamp(1.2-px*110.,0.,1.);diffuseColor.rgb*=1.+k2*(g2-.5)*.13;
+float up=1.-abs(vWN.y);float dirt=smoothstep(.55+.35*a,.0,P.y)*up*step(-1.,P.y);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.60,.52,.62),dirt*.55);
+float sc=dN(vec3(P.x*9.+P.y*3.,P.y*1.2,P.z*9.));diffuseColor.rgb*=1.-.10*up*smoothstep(.62,.8,sc);}`)}if(st||kn){s.vertexShader=s.vertexShader.replace('void main() {','varying vec3 vOP;void main() {vOP=position;');s.fragmentShader=s.fragmentShader.replace('void main() {','varying vec3 vOP;void main() {').replace('#include <color_fragment>',`#include <color_fragment>
 ${st?`{float a=atan(vOP.x,vOP.z+.02);float w=sin(vOP.y*22.+a*3.)*.35;float q=sin(a*34.+w*5.)*.6+sin(a*71.+w*9.+vOP.y*16.)*.4;float px=fwidth(a*34.);float k=clamp(1.-px*.5,0.,1.);diffuseColor.rgb*=1.-k*${st.toFixed(2)}*smoothstep(.25,.6,q);diffuseColor.rgb+=k*${st.toFixed(2)}*.30*smoothstep(.55,.85,-q);}`:''}${kn?`{float q=sin(vOP.x*${(230*kn).toFixed(1)})*.5+.5;float px=fwidth(vOP.x*${(230*kn).toFixed(1)});diffuseColor.rgb*=1.-.16*smoothstep(.55,.9,q)*clamp(1.2-px*.6,0.,1.);}`:''}`)}
  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`{vec3 vv=normalize(vViewPosition);float fr=1.-abs(dot(vv,normal));vec3 up=normalize((viewMatrix*vec4(-.35,.8,-.5,0.)).xyz);
  outgoingLight+=smoothstep(.62,.66,fr)*smoothstep(.1,.2,dot(up,normal))*vec3(1.,.82,.62)*${rim.toFixed(3)};
  vec3 L=normalize((viewMatrix*vec4(.35,.8,.62,0.)).xyz);float sp=dot(normalize(L+vv),normal);outgoingLight+=smoothstep(.972,.98,sp)*${gl.toFixed(3)};
  float hz=dot(reflect(-vv,normal),normalize((viewMatrix*vec4(0,1,0,0)).xyz));outgoingLight+=smoothstep(.30,.33,hz)*(1.-smoothstep(.46,.49,hz))*${(gl*.28).toFixed(3)};}
  #include <opaque_fragment>`)};
- m.customProgramCacheKey=()=>rim+'_'+gl+'_'+st+'_'+kn;return m}
+ m.customProgramCacheKey=()=>rim+'_'+gl+'_'+st+'_'+kn+'_'+wd;return m}
 const olCache={};export const olU={k:{value:1}};
 export function olMat(w=1,col='#1a1424'){const key=w+col;return olCache[key]??=new T.ShaderMaterial({side:T.BackSide,uniforms:{w:{value:w},c:{value:new T.Color(col)},f:{value:FOG},k:olU.k},
  vertexShader:`attribute vec3 oN;uniform float w,k;varying float d;void main(){vec4 p=modelViewMatrix*vec4(position,1.);d=length(p.xyz);vec3 n=normalize(normalMatrix*oN);p.xyz+=n*min(w*.0042*d*k,w*.02);gl_Position=projectionMatrix*p;}`,
@@ -40,7 +51,7 @@ export const sBox=(x,y,z,a,b,c,r)=>p=>{const u=Math.abs(p[0]-x)-a+r,v=Math.abs(p
 export const U=(k,...f)=>p=>{let d=f[0](p);for(let i=1;i<f.length;i++){const e=f[i](p),h=Math.max(k-Math.abs(d-e),0)/k;d=Math.min(d,e)-h*h*k*.25}return d};
 export const smax=(k,f,g)=>p=>{const a=f(p),b=g(p),h=Math.max(k-Math.abs(a-b),0)/k;return Math.max(a,b)+h*h*k*.25};
 export const Sub=(a,b)=>p=>Math.max(a(p),-b(p)),Int=(a,b)=>p=>Math.max(a(p),b(p));
-export function nets(f,lo,hi,s){const n=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/s)+1),[nx,ny,nz]=n,D=new Float32Array(nx*ny*nz),I=(i,j,k)=>i+nx*(j+ny*k);
+export function nets(f,lo,hi,s){s*=globalThis.HQ??1;const n=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/s)+1),[nx,ny,nz]=n,D=new Float32Array(nx*ny*nz),I=(i,j,k)=>i+nx*(j+ny*k);
  for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)D[I(i,j,k)]=f([lo[0]+i*s,lo[1]+j*s,lo[2]+k*s]);
  const id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],X=[],AO=[];
  for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let c=0,x=0,y=0,z=0,m=0;const v=[];for(let q=0;q<8;q++){v[q]=D[I(i+(q&1),j+(q>>1&1),k+(q>>2))];if(v[q]<0)m++}

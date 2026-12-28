@@ -4,7 +4,7 @@ const hsl=(c,h,s,l)=>{const q=new T.Color(c),a={};q.getHSL(a);q.setHSL((a.h+h+1)
 const v3=c=>`vec3(${c.r.toFixed(4)},${c.g.toFixed(4)},${c.b.toFixed(4)})`;
 export function cel(c,x={},st={}){const kind=x.k??(x.strand?'hair':'');const base=new T.Color(c);const a={};base.getHSL(a);
  const sh=x.sh?new T.Color(x.sh):kind=='skin'?new T.Color(st.skinSh??'#d98a78'):st.mul?new T.Color(st.mul).multiply(base):a.l>.86?new T.Color('#c9bfd6').multiply(base):hsl(c,a.h>.12&&a.h<.62?.035:-.03,st.shS??1.12,st.shL??.56);
- const m=new T.MeshLambertMaterial({color:c,side:x.side??T.FrontSide});m.userData.ol=st.ol;
+ const m=new T.MeshLambertMaterial({color:c,side:x.side??T.FrontSide});m.userData.ol=st.ol;m.userData.k=kind||(x.gloss?'metal':'cloth');m.userData.sss=sh.getHexString();
  const soft=st.soft??0,ht=st.half??0,rim=st.rim??.35,hi=kind=='hair'?(st.hair??.6):0,gl=x.gloss?.8:0;const hc=new T.Color(x.hi??st.hi??'#ffffff');
  m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('void main() {','varying vec3 vOP;void main() {vOP=position;');
   s.fragmentShader=s.fragmentShader.replace('void main() {','varying vec3 vOP;void main() {').replace('#include <opaque_fragment>',`{vec3 dl=reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.02));float lu=max(dl.r,max(dl.g,dl.b));
