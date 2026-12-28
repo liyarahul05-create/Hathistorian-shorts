@@ -1,1 +1,8 @@
-{"name":"stolen-strength-render","private":true,"dependencies":{"three":"0.188.0"}}
+{
+ "name": "gravity-render",
+ "private": true,
+ "dependencies": {
+  "three": "0.188.0",
+  "gsap": "3.15.1"
+ }
+}
