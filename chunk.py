@@ -10,6 +10,8 @@ with P() as p:
     assert g.evaluate("async()=>{for(let i=0;i<40;i++){const q=document.createElement('canvas').getContext('2d');q.font='100px Anton';const a=q.measureText('HOUSE GYM').width;q.font='100px serif';if(Math.abs(a-q.measureText('HOUSE GYM').width)>5)return true;await new Promise(r=>setTimeout(r,250))}return false}"),'font missing'
     g.goto(f'http://localhost:8123/index.html?s={s}&h={h}',wait_until='commit');g.wait_for_function('window.ready',timeout=600000);print('load',round(time.time()-t0),flush=True)
     N=round(g.evaluate('cuts[cuts.length-1][1]')*F-.4);a,z=N*i//n,N*(i+1)//n
-    e=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(F),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','18','-preset','medium','-g','48','-maxrate','14M','-bufsize','28M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-video_track_timescale','12288','chunk.mp4'],stdin=subprocess.PIPE)
-    for f in range(a,z):e.stdin.write(base64.b64decode(g.evaluate(f'grab({f/F+1e-4})')))
-    e.stdin.close();assert e.wait()==0;print('frames',a,z,'sec',round(time.time()-t0))
+    e=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate',str(F),'-c:v','mjpeg','-i','-','-vf','scale=out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-crf','20','-preset','medium','-g','48','-maxrate','10M','-bufsize','20M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv','-video_track_timescale','12288','chunk.mp4'],stdin=subprocess.PIPE)
+    for f in range(a,z):
+        e.stdin.write(base64.b64decode(g.evaluate(f'grab({f/F+1e-4})')))
+        if (f-a)%20==0:print(f-a,'/',z-a,round(time.time()-t0),flush=True)
+    e.stdin.close();assert e.wait()==0;assert not g.evaluate("document.querySelector('canvas').getContext('2d')?.isContextLost?.()??false");print('frames',a,z,'sec',round(time.time()-t0))
