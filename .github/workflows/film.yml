@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency: { group: film, cancel-in-progress: true }
-env: { HEIGHT: "480", SHOTS: shots49, COUNT: "16" }
+env: { HEIGHT: "480", SHOTS: shots59, COUNT: "16" }
 jobs:
   chunk:
     if: ${{ !contains(github.event.head_commit.message, '[deliver]') }}
