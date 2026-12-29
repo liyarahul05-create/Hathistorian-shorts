@@ -22,20 +22,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
-  send_old:
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: parts, run-id: 52489901774, github-token: "${{ github.token }}" }
-      - name: Send every part unchanged, one by one
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          mkdir out; for i in $(seq 0 59 | grep -vx -e 34 -e 38); do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
-          cd out && git init -q -b whatif-film && sha256sum *.mp4 > sum.txt
-          git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000 && git config core.compression 0
-          U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; first=-f
-          for f in sum.txt *.mp4; do git add $f && git commit -qm "Silent part $f"; ok=; for t in 1 2 3 4; do git push -q $first "$U" whatif-film && ok=1 && break || sleep 20; done; [ -n "$ok" ]; first=; done
   send_new:
     needs: chunk
     runs-on: ubuntu-latest
