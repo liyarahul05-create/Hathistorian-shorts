@@ -1,0 +1,61 @@
+name: Snow map film render
+on:
+  push:
+    branches: [snow-render]
+permissions:
+  contents: read
+concurrency: { group: snow, cancel-in-progress: true }
+env: { COUNT: "20", FRAMES: "2220" }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { matrix: { q: [480, 2160] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          export MAPWORK=$PWD/wk HQ=${{ matrix.q }}
+          pip install -q --break-system-packages cairocffi opencv-python-headless numpy shapely
+          bash setup.sh $MAPWORK && python3 maps.py && fc-list | grep -c -i -E "anton|montserrat"
+          rm -rf wk/pk wk/data/sfx wk/data/gs; mkdir -p wk/fonts && cp ~/.fonts/*.ttf wk/fonts/ && ls -la wk/maps
+          python3 film.py s 4.2 14.6 18.6 39.6 47.6 53 61.5 67.3 && tar cf wk.tar wk
+      - uses: actions/upload-artifact@v4
+        with: { name: "maps-${{ matrix.q }}", path: wk.tar, retention-days: 7, compression-level: 1 }
+  chunk:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "HQ=$(cat quality.txt)" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with: { name: "maps-${{ env.HQ }}" }
+      - run: |
+          export MAPWORK=$PWD/wk; tar xf wk.tar && rm wk.tar && mkdir -p ~/.fonts && cp wk/fonts/*.ttf ~/.fonts/ && fc-cache -f
+          pip install -q --break-system-packages cairocffi opencv-python-headless numpy shapely
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          A=$(( ${{ matrix.i }} * FRAMES / COUNT )); B=$(( (${{ matrix.i }} + 1) * FRAMES / COUNT )); N=3; : > l.txt
+          for k in $(seq 0 $((N-1))); do a=$((A+k*(B-A)/N)); b=$((A+(k+1)*(B-A)/N)); echo "file p$k.mp4" >> l.txt; python3 film.py r $a $b p$k.mp4 & done; wait
+          ffmpeg -v error -y -f concat -safe 0 -i l.txt -c copy chunk.mp4
+          n=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4 | head -1 | tr -dc 0-9); echo "frames $n expected $((B-A))"; test "$n" = "$((B-A))"
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: Put the silent parts on the result branch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && for i in $(seq 0 $((COUNT-1))); do mv parts/chunk-$i/chunk.mp4 out/$(printf %02d $i).mp4; done
+          tar xf parts/maps-2160/wk.tar wk/st && mv wk/st out/uhd_stills
+          cd out && echo "${GITHUB_SHA}" > sha.txt && git init -q -b snow-film
+          git config user.name render && git config user.email render@users.noreply.github.com
+          git config http.postBuffer 524288000 && git add . && git commit -qm "Rendered film parts (silent)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" snow-film
