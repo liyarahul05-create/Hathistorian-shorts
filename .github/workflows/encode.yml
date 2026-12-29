@@ -1,0 +1,28 @@
+name: Join gravity film
+on: { push: { branches: [whatif-encode] } }
+permissions: { contents: write, actions: read }
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: parts, run-id: 52489901774, github-token: "${{ github.token }}" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: One file, two passes
+        run: |
+          set -eo pipefail
+          for f in parts/chunk-0/chunk.mp4 patch/37842.mp4; do ffprobe -v error -show_entries stream=pix_fmt,color_range,color_space,color_primaries,color_transfer,r_frame_rate -of csv $f; done
+          IN="-f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 60 -i -"
+          X="-c:v libx264 -preset slow -b:v 2880k -maxrate 12000k -bufsize 18000k -tune animation -g 120 -pix_fmt yuv420p"
+          python3 pipe.py | ffmpeg -v error -y $IN $X -pass 1 -an -f null /dev/null
+          python3 pipe.py | ffmpeg -v error -y $IN $X -pass 2 -an -movflags +faststart film.mp4
+          ls -la film.mp4; ffprobe -v error -count_packets -show_entries stream=nb_read_packets,r_frame_rate -of csv film.mp4
+      - name: Send it in small pieces
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && sha256sum film.mp4 > out/sum.txt && split -b 45m -d film.mp4 out/film.part. && cd out && git init -q -b whatif-film
+          git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000
+          U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; first=-f
+          for f in sum.txt film.part.*; do git add $f && git commit -qm "Silent film $f" && for t in 1 2 3; do git push -q $first "$U" whatif-film && break || sleep 15; done; first=; done
