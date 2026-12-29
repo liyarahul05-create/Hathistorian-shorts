@@ -5,12 +5,12 @@ on:
 permissions:
   contents: read
 concurrency: { group: snow, cancel-in-progress: true }
-env: { COUNT: "20", FRAMES: "2220" }
+env: { COUNT: "20", FRAMES: "2772" }
 jobs:
   prep:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { matrix: { q: [480, 2160] } }
+    strategy: { matrix: { q: [480] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -54,7 +54,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir out && for i in $(seq 0 $((COUNT-1))); do mv parts/chunk-$i/chunk.mp4 out/$(printf %02d $i).mp4; done
-          tar xf parts/maps-2160/wk.tar wk/st && mv wk/st out/uhd_stills
           cd out && echo "${GITHUB_SHA}" > sha.txt && git init -q -b snow-film
           git config user.name render && git config user.email render@users.noreply.github.com
           git config http.postBuffer 524288000 && git add . && git commit -qm "Rendered film parts (silent)"

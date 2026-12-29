@@ -4,7 +4,7 @@ import mapfx as X
 from mapfx import *
 import mapdata as MD
 from film_data import ctry,pref
-HERE=os.path.dirname(os.path.abspath(__file__));AL=json.load(open(HERE+'/align.json'));CH=[(a,[tuple(w) for w in r]) for a,r in AL['ch']];_wv,_wo=zip(*AL['warp']);DUR=74.0
+HERE=os.path.dirname(os.path.abspath(__file__));AL=json.load(open(HERE+'/align.json'));CH=[(a,[tuple(w) for w in r]) for a,r in AL['ch']];_wv,_wo=zip(*AL['warp']);DUR=AL['dur']
 warp=lambda tv:float(np.interp(tv,_wv,_wo))
 T_=f'_{HQ}';MP=[(json.load(open(f'{WORK}/maps/{n}{T_}.json')),[np.load(f'{WORK}/maps/{n}{T_}{k}.npy',mmap_mode='r') for k in(0,1,2)],lo) for n,lo in(('world',0),('eur',11.5),('asia',12),('jp',32),('aom',240))]
 CAP=dict(np.load(f'{WORK}/maps/caps{T_}.npz'));URB=np.load(f'{WORK}/maps/aom{T_}_u.npy')
@@ -362,5 +362,5 @@ def raw(t):
     return f_geo(t)
 FL=[2.86,10.55,47.98,50.82,39.13]
 def frame(tv):
-    t=warp(tv);b=raw(t);f=max([.55*(1-(t-a)/.16) for a in FL if 0<=t-a<.16] or [0]);b=np.ascontiguousarray(b);sf=C.ImageSurface.create_for_data(memoryview(b).cast('B'),C.FORMAT_ARGB32,W,H,W*4);c=C.Context(sf);c.scale(U,U);c.set_line_join(1);tv<73.75 and captions(Pen(c),tv,CH,1400);sf.flush();return finish(b,f,.10 if 39.13<t<42.5 or 47.98<=t<50.82 else .5)
+    t=warp(tv);b=raw(t);f=max([.55*(1-(t-a)/.16) for a in FL if 0<=t-a<.16] or [0]);b=np.ascontiguousarray(b);sf=C.ImageSurface.create_for_data(memoryview(b).cast('B'),C.FORMAT_ARGB32,W,H,W*4);c=C.Context(sf);c.scale(U,U);c.set_line_join(1);tv<DUR-.25 and captions(Pen(c),tv,CH,1400);sf.flush();return finish(b,f,.10 if 39.13<t<42.5 or 47.98<=t<50.82 else .5)
 if __name__=='__main__':film_cli(frame,DUR)
