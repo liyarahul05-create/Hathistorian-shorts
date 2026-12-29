@@ -1,0 +1,43 @@
+name: Bell film render
+on:
+  push:
+    branches: [bell-render]
+permissions:
+  contents: read
+concurrency: { group: bell, cancel-in-progress: true }
+env: { WIDTH: "854", COUNT: "20", SS: "1.5" }
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          npm install --no-audit --no-fund
+      - run: |
+          F=$(cat frames.txt); A=$(( ${{ matrix.i }} * F / COUNT )); B=$(( (${{ matrix.i }} + 1) * F / COUNT ))
+          for t in 1 2 3; do node render.mjs --out chunk.mp4 --from $A --to $B --width $WIDTH --ss $SS && break; done
+          N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4 | head -1 | tr -dc 0-9); echo "frames $N, expected $((B-A))"; test "$N" = "$((B-A))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: Put the silent parts on the result branch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && for i in $(seq 0 $((COUNT-1))); do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
+          cd out && echo "${GITHUB_SHA}" > sha.txt && git init -q -b bell-film
+          git config user.name render && git config user.email render@users.noreply.github.com
+          git config http.postBuffer 524288000 && git add . && git commit -qm "Rendered film parts (silent)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" bell-film
