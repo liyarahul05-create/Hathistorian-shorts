@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 20
-      matrix: { i: [34,38] }
+      matrix: { i: [58] }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -32,8 +32,8 @@ jobs:
       - name: Send every part unchanged, one by one
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir out; for i in 34 38; do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
-          cd out && git init -q -b whatif-film2 && sha256sum *.mp4 > sum.txt
+          mkdir out; for i in 58; do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
+          cd out && git init -q -b whatif-film3 && sha256sum *.mp4 > sum.txt
           git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000 && git config core.compression 0
           U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; first=-f
-          for f in sum.txt *.mp4; do git add $f && git commit -qm "Silent part $f"; ok=; for t in 1 2 3 4; do git push -q $first "$U" whatif-film2 && ok=1 && break || sleep 20; done; [ -n "$ok" ]; first=; done
+          for f in sum.txt *.mp4; do git add $f && git commit -qm "Silent part $f"; ok=; for t in 1 2 3 4; do git push -q $first "$U" whatif-film3 && ok=1 && break || sleep 20; done; [ -n "$ok" ]; first=; done
