@@ -1,0 +1,329 @@
+@hook hook
+AU: How many countries fit inside me? +how
+GA: Is it my turn? >GA
+N: Not yet. <GA
+N: Australia. Seven point seven million square kilometers. +area
+N: That is seven hundred and sixty nine hexagons. +hex
+AU: Mind the spiders. +spider
+N: Here is the rule. If a country fits in the empty hexagons, it stays. +stay
+N: If it does not fit, it bounces. +bounce
+US: Bounces? >US
+N: You will see. <US
+N: So guess the number now. No changing it later. +guess ~.5
+NZ: I guess one. Me! >NZ
+AU: You always say that. <NZ
+N: Subscribe, while there is still room inside. +sub ~.4
+@r1 fit AU Round one: one at a time
+N: Round one. One country at a time. +card
+N: First up, the USA. >US
+US: I'll need the big room. !US
+N: Twenty two percent too big. *+22%
+US: It's all muscle.
+AU: Leave Alaska in the car, mate. <US
+N: China. >CN
+CN: I folded myself very neatly. !CN
+N: Twenty six percent too big. *+26%
+CN: Then I will wait outside. With everyone I know.
+AU: That could take a while. <CN
+N: Brazil. >BR
+BR: This one is close. I can feel it! !BR
+N: So close. Eleven percent too big. *+11%
+BR: I should have skipped lunch. <BR
+GA: Is it my turn? >GA
+N: Not yet, Gabon. <GA
+N: India. ^IN
+N: Forty three percent. It fits!
+IN: I brought snacks. +snack
+IN: And a few cousins.
+AU: How many cousins?
+IN: How much time do you have?
+N: Argentina. ^AR
+N: Seventy nine percent.
+AR: I brought a ball. +ball
+IN: We play with a smaller one.
+N: Twenty one percent left. Who wants it? ~.3
+IR: I measured twice. >IR !IR
+N: Too big. By one Djibouti. *BY ONE DJIBOUTI
+IR: Then I measured wrong twice. <IR
+N: Mongolia. ^MN
+N: Ninety nine percent!
+MN: I brought nothing. I like it empty.
+N: Full. With just three countries. +full ~.4
+AU: I can feel my ribs.
+@r2a copies GB 31 Round two: copies
+N: Round two. Copies. +card
+N: The United Kingdom. >GB
+GB: One of me. Two of me. +two
+N: Thirty one! +all
+GB: And only one umbrella. +umb ~.3
+@r2b copies TX 11
+N: Now, Texas. >TX
+TX: Stand back. This will be huge. +two
+N: Eleven! +all
+TX: Only me? Eleven times?
+AU: Cute little ranch, mate. ~.2
+@r2c copies JP 20
+N: Japan. >JP
+JP: We line up very quickly. +two
+N: Twenty! +all
+JP: And exactly on time.
+@r2d copies NZ 28
+N: New Zealand. >NZ
+NZ: Finally! I am always left off the map. +two
+N: Twenty eight! +all
+NZ: Twenty eight of me? We win every rugby game!
+AU: Not every game.
+NZ: Most of them. ~.2
+@r2e copies DE 21
+N: Next, Germany. >DE
+DE: We will do this in order. +two
+N: Twenty one! +all
+DE: Twenty one. Exactly as planned.
+AU: You planned this?
+DE: Since last summer. ~.2
+@r2f copies GA 28
+N: And, fine. Gabon. >GA
+GA: My turn? It is my turn! +two
+N: Twenty eight! +all
+GA: There is room for twenty eight of me?
+N: That was only practice.
+GA: That was the best practice of my life. ~.3
+@r3 fill EU Round three: all of Europe
+N: Round three. All of Europe. +card
+AU: All of it?
+N: Every country except Russia. Forty four of them.
+N: Yes, or no? +timer3 ~2.6
+FR: After you.
+IT: No, please. After you.
+DE: Can we start? I have a schedule.
+N: Ukraine. France. Spain. Twenty two percent. #3
+UA: It is nice and flat here.
+ES: I will take a nap in the middle.
+N: Ten countries. Fifty two percent. #10
+N: Twenty countries. Sixty eight percent. #20
+N: And the last twenty four. #44
+N: All of Europe fits! Seventy seven percent. +full
+CH: I brought my own mountains.
+FR: Is there a terrace?
+AU: Mate. It is all terrace.
+VA: Hello? Did anybody see me? +vatican
+N: Vatican City. Less than half a square kilometer. +vatican2
+AU: Don't move. I will step on you.
+RU: Excuse me. I am also in Europe. >RU
+N: You are more than two Australias.
+RU: So that is a maybe? !RU
+N: That is a no. *222%
+@r4 fill IS Round four: islands
+N: Round four. Only islands. +card <RU
+N: Every island country on Earth. Forty five of them.
+N: Do they all fit? +timer3 ~2.4
+JP: We are used to small rooms.
+N: Indonesia. Madagascar. Papua New Guinea. #3
+ID: I have seventeen thousand islands. Where do I park them?
+AU: Anywhere. Just not on the lawn.
+N: Twenty islands. Sixty one percent. #20
+CU: I brought the music. +music
+JM: No, I brought the music.
+N: All forty five islands. Still sixty one percent. #45
+N: They fit! +full
+IS: It is so hot in here.
+GB: Finally. Some sunshine.
+N: And now, every country with no sea at all. +land
+MN: That's me!
+KZ: And me! >KZ
+N: Together? More than two Australias. *228%
+KZ: We just wanted to see the beach. <KZ
+GA: I have a beach! Is it my turn? >GA
+N: Very soon, Gabon. <GA
+@r5 fit AU Round five: roommates
+N: Round five. The shared house. +card
+N: Kazakhstan and Argentina already live here. ^KZ ^AR
+KZ: I like it quiet.
+AR: I do not. +ball
+N: One room left. Three countries want it.
+N: Algeria. Congo. Or Saudi Arabia. +door
+N: Only one of them fits. Which one? You have five seconds. +timer5 ~4.9
+N: Algeria. >DZ
+DZ: I am mostly sand. I can shake some off. !DZ
+N: Too big. By one Senegal. *BY ONE SENEGAL
+DZ: I shook it. It is still there. <DZ
+N: The Democratic Republic of the Congo. >CD
+CD: I will just breathe in. !CD
+N: Too big. By one Tunisia. *BY ONE TUNISIA
+CD: And now I have to breathe out. <CD
+N: Saudi Arabia. ^SA
+N: Ninety nine and a half percent. It fits! +full
+SA: Is there air conditioning?
+AU: There is outside.
+KZ: Quiet, please.
+AR: Goal! +ball2
+KZ: I am moving out. ~.3
+@r6 wide
+N: Round six. How wide is he? +card
+N: Perth lives here. And Sydney lives here. +pins
+PE: Hello, neighbour!
+SY: Who said that?
+N: They are three thousand three hundred kilometers apart. +line
+N: From Perth, it is shorter to fly to Jakarta. +jak
+N: That is in Indonesia.
+PE: I go there for dinner.
+SY: You could visit me!
+PE: Too far.
+N: And their clocks do not agree. Sydney is two hours ahead. +clock
+N: In summer, it is three.
+PE: So when Sydney eats breakfast, I am still asleep.
+N: And one tiny town follows nobody. Eucla. +eucla
+EU: We are forty five minutes ahead of Perth.
+N: Forty five? Why?
+EU: We could not decide.
+SY: So what time is it?
+EU: Yes. ~.4
+@r7a fit WA Round seven: one state at a time
+N: Round seven. Just one Australian state at a time. +card
+N: Western Australia. In goes Mexico. ^MX
+N: Seventy eight percent. And that is only one state!
+MX: I brought the whole family.
+N: And Japan. Ninety three percent. ^JP
+JP: I will take the coast.
+N: And Greece. Ninety eight. ^GR
+GR: Is there a beach?
+AU: Pick one, mate.
+N: Who lives in all this?
+AU: About three million people.
+MX: My capital city alone has nine million.
+AU: We like a bit of elbow room. ~.2
+@r7b fit QL
+N: Queensland. And Iran. ^IR
+N: Ninety five percent.
+IR: You see? I do fit somewhere!
+@r7c fit NS
+N: New South Wales. And Turkey. ^TR
+N: Ninety eight percent. Almost the same size.
+TR: Same size. Better breakfast.
+AU: Careful, mate.
+@r7d fit TA
+N: And little Tasmania. With Sri Lanka. ^LK
+N: Ninety six percent.
+LK: So you also hang under somebody bigger?
+TA: Every single day. ~.3
+@r7e fit RF
+N: Now, into the water. The Great Barrier Reef Marine Park. +reef
+IT: Wait. I packed for the beach. Not for under it. >IT
+N: And in goes Italy. ^IT
+N: Eighty seven percent. A whole Italy, inside a reef park.
+IT: My pasta is floating.
+N: It is two thousand three hundred kilometers long.
+GA: Is this the line for my turn? >GA
+N: This is a reef, Gabon.
+GA: It is a very nice line. <GA
+N: Is your country smaller than a reef? Tell us in the comments. ~.3
+@r8 moon
+N: The internet says Australia is wider than the Moon. +say
+N: Round eight. Bring the Moon! +moon
+MO: Make it quick. I work nights.
+N: True, or false? +timer3 ~2.6
+N: The Moon is about three thousand four hundred and seventy five kilometers across. +mline
+N: Australia is almost four thousand. +aline
+N: True! +true
+AU: I am bigger than the Moon!
+N: It is wider. Not bigger.
+N: The Moon is a ball. Unroll it, and it covers almost five Australias. +unroll
+MO: I carry it well.
+AU: So could I wear you as a hat?
+MO: Please do not.
+AU: Do you want to stay for dinner?
+MO: I told you. I work nights. ~.3
+@r9 people
+N: Round nine. Forget land. Let's fit people. +card
+N: Today, about twenty eight million people live here. +now
+AU: Plenty of parking.
+N: And about seventy nine million sheep. +sheep
+SH: Baa.
+N: Almost three sheep for every person.
+AU: I know all of mine by name.
+N: Now pack him as tight as Bangladesh. +pack
+BD: Excuse me. Sorry. Excuse me.
+N: Almost twelve hundred people in every square kilometer.
+N: So how many people fit? +count ~2.0
+N: Nine billion! +nine
+N: That is everyone on Earth. And there is still room.
+AU: Nobody touch my fridge.
+BD: This is cosy.
+GA: Everyone on Earth? So I am in? >GA
+N: Everyone except you.
+GA: Oh. <GA ~.3
+@fin final Final round: smallest first
+N: Final round. Smallest first, so the most countries fit. +card
+GA: Now it is my turn! >GA
+N: You are number one hundred and twenty.
+GA: I will wait here. <GA
+N: What was your guess? Hold on to it.
+N: Bus one. Thirty countries. A third of one percent. #30 +bus
+AU: Did somebody come in?
+N: Bus two. Sixty countries. Eight percent. #60 +bus
+BN: Ooh. I like it here.
+N: Bus three. Ninety countries. Thirty three percent. #90 +bus
+AU: Ninety already? I was hoping to have lunch.
+CH: You are four minutes late.
+N: Now, one at a time. One hundred. #100
+N: Greece. Tajikistan. Nepal. Bangladesh. #104
+N: Fifty six percent.
+BD: Oh! So much space!
+NP: I brought a mountain.
+AU: Put it somewhere flat.
+N: Then Tunisia. Suriname. Uruguay. Cambodia. #108
+UY: Quick question. Which way is the beach?
+AU: Every way, mate.
+N: Syria. Senegal. Seventy percent. #110
+AU: Right. It's getting snug.
+N: Next, Kyrgyzstan. Belarus. Guyana. #113
+N: Seventy eight percent.
+AU: Is somebody sitting on my Tasmania?
+N: Then Laos. Romania. Ghana. #116
+LA: Sorry. Is this seat taken?
+RO: It is now.
+N: Eighty seven percent.
+AU: Nobody breathe out.
+N: Uganda. And the United Kingdom. #118
+GB: Only one of me this time.
+N: Guinea. Number one hundred and nineteen. #119
+N: Ninety seven percent. One gap left. +gap ~.4
+GA: Is it?
+N: Yes, Gabon. It is your turn.
+GA: I waited the whole video for this! >GA +try ~.7
+N: Too big. +over *100.07%
+GA: By how much?
+N: By one Brunei. +brunei
+GA: Brunei?
+BN: Hello. I came on bus two.
+N: If Brunei steps outside... +out
+BN: Do I have to?
+GA: I will send you postcards. +swap ~.9
+N: Ninety nine point nine nine percent! +in
+GA: I'm in! I'm in! I'm in!
+N: The space that is left is smaller than Liechtenstein.
+BN: It is raining out here. +rain
+GB: I have an umbrella. +umb ~.6
+@ans answer
+N: The answer? One hundred and nineteen countries. +num
+N: That is six out of every ten on Earth. +six
+AU: Nobody move. Please. ~.4
+@map map
+GL: But on the map, I look bigger than him.
+N: About that. The map stretches the north. Come down here. +down ~.8
+GL: Hey! Who let my air out? +small
+AU: Want a hat, mate? +hat
+N: Australia is three and a half times bigger.
+AU: So what if I go north? +ask
+N: Try it. +north ~1.0
+AU: Look at me! I am enormous!
+N: Same land. The map is lying.
+FR: You are standing on my terrace.
+N: In real life, he reaches about from Lisbon to Moscow. +lis ~.6
+@end end
+N: So, what did you guess? Who was the closest? +q
+NZ: I said one.
+AU: We know, mate.
+CA: My turn! How many countries fit inside me? +ca
+N: Next time.
+GA: Can I go first? ~1.6
