@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency: { group: whatif, cancel-in-progress: true }
-env: { WIDTH: "854", BLUR: "7", COUNT: "20", SS: "1.25" }
+env: { WIDTH: "854", COUNT: "20", SS: "1.5" }
 jobs:
   chunk:
     runs-on: ubuntu-latest
@@ -18,11 +18,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
-          cd tools && npm install --no-audit --no-fund
+          npm install --no-audit --no-fund
       - run: |
-          F=$(cat film/frames.txt); A=$(( ${{ matrix.i }} * F / COUNT )); B=$(( (${{ matrix.i }} + 1) * F / COUNT ))
-          for t in 1 2 3; do node tools/render.js film/story.js film/silent.mp3 --timing film/timing.json --from $A --to $B --width $WIDTH --blur $BLUR --ss $SS --out chunk.mp4 && break; done
-          ffmpeg -v error -y -i chunk.mp4 -an -c copy c.mp4 && mv c.mp4 chunk.mp4
+          F=$(cat frames.txt); A=$(( ${{ matrix.i }} * F / COUNT )); B=$(( (${{ matrix.i }} + 1) * F / COUNT ))
+          for t in 1 2 3; do node render.mjs --out chunk.mp4 --from $A --to $B --width $WIDTH --ss $SS && break; done
           test "$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4)" = "$((B-A))"
       - uses: actions/upload-artifact@v4
         with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
