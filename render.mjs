@@ -3,7 +3,7 @@ import {chromium} from 'playwright-core';import fs from 'fs';import path from 'p
 const arg=(k,d)=>{const i=process.argv.indexOf('--'+k);return i<0?d:process.argv[i+1]},here=path.dirname(new URL(import.meta.url).pathname);
 const exe=process.env.BROWSER_EXE||['google-chrome','google-chrome-stable','chromium'].map(n=>{try{return execSync('command -v '+n).toString().trim()}catch{return''}}).find(Boolean);
 const b=await chromium.launch({executablePath:exe,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});const p=await b.newPage();p.setDefaultTimeout(900000);let bad=0;p.on('pageerror',e=>{console.log('PAGE',e.message);bad=1});p.on('console',m=>{if(m.type()=='error'&&!/net::/.test(m.text())){console.log('CON',m.text().slice(0,500));bad=1}});
-await p.setContent('<body></body>');await p.addScriptTag({path:path.join(here,'dist/film.js')});await p.evaluate(()=>window.ready);const W=+arg('width',854),SS=+arg('ss',1.5),MX=+arg('max',12);await p.evaluate(([w,s])=>film.size(w,s),[W,SS]);
+await p.setContent('<body></body>');await p.addScriptTag({path:path.join(here,'dist/film.js')});await p.evaluate(()=>window.ready);const W=+arg('width',854),SS=+arg('ss',1.5),MX=+arg('max',20);await p.evaluate(([w,s])=>film.size(w,s),[W,SS]);
 const info=await p.evaluate(()=>({frames:film.frames,shots:film.info()}));
 const fr=(t,o)=>p.evaluate(([t,o])=>film.draw(t,o).toDataURL('image/jpeg',.95),[t,o]).then(d=>Buffer.from(d.split(',')[1],'base64'));
 if(arg('info'))fs.writeFileSync(arg('info'),JSON.stringify(info));
