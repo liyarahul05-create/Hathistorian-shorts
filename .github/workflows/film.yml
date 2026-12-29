@@ -22,8 +22,9 @@ jobs:
       - run: |
           F=$(cat frames.txt); A=$(( ${{ matrix.i }} * F / COUNT )); B=$(( (${{ matrix.i }} + 1) * F / COUNT ))
           for t in 1 2 3; do node render.mjs --out chunk.mp4 --from $A --to $B --width $WIDTH --ss $SS && break; done
-          test "$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4)" = "$((B-A))"
+          N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4 | head -1 | tr -dc 0-9); echo "frames $N, expected $((B-A))"; test "$N" = "$((B-A))"
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
   join:
     needs: chunk
