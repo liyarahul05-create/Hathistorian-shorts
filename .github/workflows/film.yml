@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 20
-      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+      matrix: { i: [0,1,2,3,4,14,15] }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -36,7 +36,7 @@ jobs:
       - name: Put the silent parts on the result branch
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir out && for i in $(seq 0 $((COUNT-1))); do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
+          mkdir out && for i in 0 1 2 3 4 14 15; do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
           cd out && echo "${GITHUB_SHA}" > sha.txt && git init -q -b whatif-film
           git config user.name render && git config user.email render@users.noreply.github.com
           git config http.postBuffer 524288000 && git add . && git commit -qm "Rendered film parts (silent)"
