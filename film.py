@@ -200,7 +200,7 @@ def f_open(t):
         if 0<p<.8:x,y=v.p(*[(-100,60),(-42,72),(20,62),(60,64),(-65,-31),(30,-73)][i%6]);an=h(i,1)*tau;d=260*h(i,2)*(1-exp(-5*p));g.circ(x+cos(an)*d*1.5,y+sin(an)*d*.6+190*p*p,3+7*h(i,3)*(1-p));g.ink((1,1,1),None,a=.8*(1-p/.8))
     snowfall(g,t,60,cl((t-.6)*2),30,1,3);sf.flush();return b
 def f_globe(t):
-    k=abs(gcam(t)[2]-gcam(t-1/30)[2])+abs(gcam(t)[0]-gcam(t-1/30)[0])*4+abs(gcam(t)[1]-gcam(t-1/30)[1])*5;im=smear(lambda u,q:globe2(*gcam(u),q),t,int(cl(k/5,4,9))) if k>13 else globe2(*gcam(t));G=gcam(t);px=gpx(G);cx=lambda la:gp(G,G[0],la)
+    k=abs(gcam(t)[2]-gcam(t-1/FPS)[2])+abs(gcam(t)[0]-gcam(t-1/FPS)[0])*4+abs(gcam(t)[1]-gcam(t-1/FPS)[1])*5;im=smear(lambda u,q:globe2(*gcam(u),q),t,int(cl(k/5,4,9))) if k>13 else globe2(*gcam(t));G=gcam(t);px=gpx(G);cx=lambda la:gp(G,G[0],la)
     if t>8.7 and t<12:
         a=ss(t,8.75,9.2)*(1-ss(t,11.3,11.7));im=fills(im,px,[(CT['Antarctica'],(.88,.96,1),.86*a,0)],0)
     if t>11.5:

@@ -2,7 +2,7 @@
 import os,sys,json,math,subprocess,cv2,numpy as np,cairocffi as C
 from math import sin,cos,pi,exp
 import mapdata as MD
-WORK=MD.WORK;HQ=int(os.environ.get('HQ','1080'));W,H={480:(480,854),720:(720,1280),1080:(1080,1920),2160:(2160,3840)}[HQ];U=W/1080;FPS=30;tau=2*pi;cv2.setNumThreads(1);INK=(.06,.07,.10)
+WORK=MD.WORK;HQ=int(os.environ.get('HQ','1080'));W,H={480:(480,854),720:(720,1280),1080:(1080,1920),2160:(2160,3840)}[HQ];U=W/1080;FPS=int(os.environ.get('FPS','30'));tau=2*pi;cv2.setNumThreads(1);INK=(.06,.07,.10)
 cl=lambda x,a=0.,b=1.:max(a,min(b,x))
 def ss(t,a,b):x=cl((t-a)/(b-a));return x*x*(3-2*x)
 def snap(t,a,b,p=3.6):  # slow, violent middle, soft landing: the camera ease
@@ -202,7 +202,7 @@ def film_cli(frame,dur):
         os.makedirs(WORK+'/st',exist_ok=True)
         for t in map(float,sys.argv[2:]):cv2.imwrite(f'{WORK}/st/{t:06.2f}.jpg',frame(t)[...,:3],[1,93])
     else:
-        a,b,o=int(sys.argv[2]),min(int(sys.argv[3]),int(dur*FPS)),sys.argv[4];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s {W}x{H} -r {FPS} -i - -vf format=yuv420p -c:v libx264 -preset veryfast -crf 18 -g 60 -threads 1 {o}.tmp.mp4'.split(),stdin=subprocess.PIPE)
+        a,b,o=int(sys.argv[2]),min(int(sys.argv[3]),int(dur*FPS)),sys.argv[4];p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr0 -s {W}x{H} -r {FPS} -i - -vf format=yuv420p -c:v libx264 -preset faster -crf 20 -maxrate 50M -bufsize 100M -g 60 -threads 1 {o}.tmp.mp4'.split(),stdin=subprocess.PIPE)
         for i in range(a,b):p.stdin.write(frame(i/FPS).tobytes())
         p.stdin.close();p.wait()==0 and os.rename(o+'.tmp.mp4',o)
 def globe_pt(lon,lat,c_lon,c_lat,R,cy=.42):
