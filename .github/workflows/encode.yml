@@ -1,28 +1,53 @@
-name: Join gravity film
+name: Send gravity film parts
 on: { push: { branches: [whatif-encode] } }
 permissions: { contents: write, actions: read }
+env: { WIDTH: "1920", COUNT: "60", SS: "1" }
 jobs:
-  encode:
+  chunk:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { i: [34,38] }
     steps:
       - uses: actions/checkout@v4
+      - run: |
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          npm install --no-audit --no-fund
+      - run: |
+          A=$(sed -n "$(( ${{ matrix.i }} + 1 ))p" cuts.txt); B=$(sed -n "$(( ${{ matrix.i }} + 2 ))p" cuts.txt)
+          for t in 1 2 3; do node render.mjs --out chunk.mp4 --from $A --to $B --width $WIDTH --ss $SS && break; done
+          N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4 | head -1 | tr -dc 0-9); echo "frames $N, expected $((B-A))"; test "$N" = "$((B-A))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
+  send_old:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
       - uses: actions/download-artifact@v4
         with: { path: parts, run-id: 52489901774, github-token: "${{ github.token }}" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: One file, two passes
-        run: |
-          set -eo pipefail
-          for f in parts/chunk-0/chunk.mp4 patch/37842.mp4; do ffprobe -v error -show_entries stream=pix_fmt,color_range,color_space,color_primaries,color_transfer,r_frame_rate -of csv $f; done
-          IN="-f rawvideo -pix_fmt yuv420p -s 1920x1080 -r 60 -i -"
-          X="-c:v libx264 -preset slow -b:v 2880k -maxrate 12000k -bufsize 18000k -tune animation -g 120 -pix_fmt yuv420p"
-          python3 pipe.py | ffmpeg -v error -y $IN $X -pass 1 -an -f null /dev/null
-          python3 pipe.py | ffmpeg -v error -y $IN $X -pass 2 -an -movflags +faststart film.mp4
-          ls -la film.mp4; ffprobe -v error -count_packets -show_entries stream=nb_read_packets,r_frame_rate -of csv film.mp4
-      - name: Send it in small pieces
+      - name: Send every part unchanged, one by one
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          mkdir out && sha256sum film.mp4 > out/sum.txt && split -b 45m -d film.mp4 out/film.part. && cd out && git init -q -b whatif-film
-          git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000
+          mkdir out; for i in $(seq 0 59 | grep -vx -e 34 -e 38); do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
+          cd out && git init -q -b whatif-film && sha256sum *.mp4 > sum.txt
+          git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000 && git config core.compression 0
           U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; first=-f
-          for f in sum.txt film.part.*; do git add $f && git commit -qm "Silent film $f" && for t in 1 2 3; do git push -q $first "$U" whatif-film && break || sleep 15; done; first=; done
+          for f in sum.txt *.mp4; do git add $f && git commit -qm "Silent part $f"; ok=; for t in 1 2 3 4; do git push -q $first "$U" whatif-film && ok=1 && break || sleep 20; done; [ -n "$ok" ]; first=; done
+  send_new:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: Send every part unchanged, one by one
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out; for i in 34 38; do mv parts/chunk-$i/chunk.mp4 out/$(printf %03d $i).mp4; done
+          cd out && git init -q -b whatif-film2 && sha256sum *.mp4 > sum.txt
+          git config user.name render && git config user.email render@users.noreply.github.com && git config http.postBuffer 524288000 && git config core.compression 0
+          U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}"; first=-f
+          for f in sum.txt *.mp4; do git add $f && git commit -qm "Silent part $f"; ok=; for t in 1 2 3 4; do git push -q $first "$U" whatif-film2 && ok=1 && break || sleep 20; done; [ -n "$ok" ]; first=; done
