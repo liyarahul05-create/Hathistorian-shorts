@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 concurrency: { group: whatif, cancel-in-progress: true }
-env: { WIDTH: "854", COUNT: "20", SS: "1.5" }
+env: { WIDTH: "1920", COUNT: "20", SS: "1" }
 jobs:
   chunk:
     runs-on: ubuntu-latest
