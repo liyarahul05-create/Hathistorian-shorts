@@ -1,0 +1,326 @@
+@tz tease
+N: How many countries can you squeeze into Canada? +how
+CA: Wait. Inside me? +me
+N: All of Europe? +eu
+N: Fifty United Kingdoms? +uk
+N: Is he wider than a whole planet? +pl
+N: And one country will come so close, it hurts. +nor
+NO: Is it my turn? +ask
+N: Not yet. +no
+N: Guess your number now. The answer comes at the very end. +guess ~.5
+@hook hook
+N: Canada. Almost ten million square kilometers. +area
+N: That is nine hundred and ninety eight hexagons. +hex
+CA: Mind the goose. He is not polite. +spider
+N: And he hides five times in this video. Can you find him? +find
+N: Here is the rule. If a country fits in the empty hexagons, it stays. +stay
+N: If it does not fit, it bounces. +bounce
+RU: I do not bounce. >RU
+N: You will. <RU
+N: There are four quiz questions too. One point each. +quiz
+N: So write your number in the comments. No changing it later. +guess ~.5
+AU: I guess one. Me! >AU
+CA: Only one? That is very lonely. <AU
+N: Subscribe, while there is still room inside. +sub ~.4
+@r1a fit CA
+N: Round one. One country at a time. +card
+N: There is only one country bigger than Canada. >RU
+RU: Finally. A big enough chair. !RU
+N: Seventy one percent too big. *+71%
+CA: Sorry.
+RU: Why are you sorry? I broke the chair.
+CA: Sorry about the chair. <RU
+NO: Is it my turn? >NO
+N: Not yet, Norway. <NO
+N: The USA. ^US
+N: Ninety four percent. It fits!
+US: I am inside Canada? Nobody films this.
+CA: Do you want some maple syrup?
+@r1b fit CA
+N: Now, China. ^CN
+N: Ninety seven percent!
+N: But take away the water, and both of them are bigger than Canada.
+CA: Please give me my water back. ~.2
+@r1c fit CA
+N: And now, more than one. India. ^IN
+N: Thirty three percent.
+IN: I am only here for the wedding.
+N: Argentina. ^AR
+N: Sixty one percent.
+AR: I brought a ball. +ball
+CA: Here, we use a puck.
+N: Mexico. ^MX
+N: Eighty percent.
+MX: I brought nachos. For me. +snack
+N: One gap left. Who wants it? ~.3
+GL: I look bigger on the map. >GL
+GL: Here I come. !GL
+N: Too big. By one Guyana. <GL *BY ONE GUYANA
+N: Indonesia. ^ID
+N: Ninety nine and a half percent! +full
+ID: All my islands are inside. Nobody move.
+CA: Sorry. I have to sneeze. ~.4
+@r2a copies GB 41
+N: Round two. Copies. +card
+N: The United Kingdom. >GB
+GB: I shall form a queue. +two
+N: Forty one! +all
+GB: Forty one umbrellas. Finally enough. +umb ~.3
+@r2b copies TX 14
+N: Now, Texas. >TX
+TX: Everything is bigger in Texas. +two
+N: Fourteen! +all
+TX: Except Texas, I guess.
+@r2c copies FR 18
+N: France. >FR
+FR: I will need a room with a view. +two
+N: Eighteen! +all
+FR: Eighteen of me, and nobody agrees. ~.2
+@r2d copies SE 22
+N: Now, Sweden. >SE
+SE: We come in flat boxes. +two
+N: Twenty two! +all
+SE: One screw is missing.
+CA: Sorry. The goose ate it. ~.2
+@r2e copies NO 30
+N: And, fine. Norway. >NO
+NO: My turn? At last! +two
+N: Thirty! +all
+NO: Thirty of me? My back hurts thirty times.
+NO: I am too old for practice. ~.3
+@r3 fill EU
+N: Round three. All of Europe. +card
+CA: All of it? I only have two bathrooms.
+N: Forty four countries. Everyone except Russia.
+N: Question one. Do they fit? Yes, or no? +timer3 ~2.6
+FR: I go first.
+GB: You always go first.
+N: Ukraine. France. Spain. Seventeen percent. #3
+N: Ten countries. Forty percent. #10
+N: Twenty countries. Fifty two percent. #20
+N: And the last twenty four. #44
+N: Fifty nine percent. Europe fits, with a lot of room left.
+N: Did you say yes? One point for you. +pt
+DE: This is not efficient.
+N: So let's add India. #45
+N: Europe and India, together. Ninety two percent! +full
+IN: I brought the whole wedding.
+GL: I belong to Denmark. That counts as Europe! >GL
+GL: Make some room. !GL
+N: No. Fourteen percent too big. *+14%
+GL: I can melt a little. <GL
+@r4a fill ST
+N: Round four. Every country that ends with stan. +card
+N: There are seven of them. Kazakhstan is the biggest. #1
+N: Pakistan. Afghanistan. And four more. #7
+N: All seven fit. Fifty five percent. +full
+PK: Who can spell all our names?
+KZ: Nobody. That is our secret.
+@r4b fill MM
+N: Now, every country that starts with M. There are eighteen.
+N: Question two. Do they all fit? +timer3 ~2.6
+N: Mexico. Mongolia. Mali. Forty eight percent. #3
+N: Madagascar. Morocco. Malaysia. Eighty seven percent. #9
+N: Then Malta, the Maldives, and all the rest. #18
+N: All eighteen fit! Eighty eight percent. +full
+N: Another point, if you said yes. +pt
+MC: Hello? I parked my yacht here. +vatican
+N: That is Monaco. Two square kilometers. +vatican2
+CA: My driveway is bigger.
+NO: Norway starts with M too. >NO
+N: It does not.
+NO: I had to try. <NO
+@r5 fit CA
+N: Round five. The shared house. +card
+N: India, Algeria and Congo already live here. ^IN ^DZ ^CD
+DZ: Who touched the heating?
+CD: This is Canada. There is no heating.
+N: One room left. Three countries want it.
+N: A, Saudi Arabia. B, Kazakhstan. Or C, Mexico. +door
+N: Question three. Only one of them fits. You have five seconds. +timer5 ~4.9
+N: Saudi Arabia. >SA
+SA: Give me the biggest room. !SA
+N: Too big. By one Cambodia. *BY ONE CAMBODIA
+SA: I can leave the desert outside. <SA
+N: Kazakhstan. >KZ
+KZ: I will breathe in. !KZ
+N: Too big. By one Chile. *BY ONE CHILE
+KZ: That is a lot of Chile. <KZ
+N: Mexico. ^MX
+N: Ninety nine point nine percent! It fits! +full
+N: Did you say C? Take a point. +pt
+MX: Where is the beach?
+CA: Under the ice.
+MX: And when does it melt?
+CA: July. Some years. ~.3
+@r6 wide
+N: Round six. How wide is he? +card
+N: Vancouver lives here. And Saint John's lives here. +pins
+XV: Hello, neighbour!
+XS: Who is shouting?
+N: They are five thousand kilometers apart. +line
+N: From Saint John's, it is shorter to fly to Ireland. +jak
+N: That is about three thousand three hundred.
+XS: I go there for soup.
+N: And their clocks do not agree. Vancouver is four and a half hours behind. +clock
+N: Yes, a half.
+XV: Good morning!
+XS: It is almost lunch.
+N: And the coast? Two hundred and forty three thousand kilometers. +coast
+N: That is six times around the Earth.
+CA: I walked it once. Sorry I am late. ~.4
+@r7a fit NU
+N: Round seven. One piece of Canada at a time. +card
+N: First, Nunavut. In goes Mexico. ^MX
+N: Ninety four percent. A whole Mexico, in one territory.
+MX: Where is everybody?
+N: About forty thousand people live here.
+MX: In this street?
+N: In all of it.
+@r7b fit QC
+N: Quebec. And Mongolia. >MN
+MN: My horse goes first. !MN
+N: Too big. By one Belize. <MN *BY ONE BELIZE
+N: So, Peru. ^PE
+N: Eighty three percent.
+PE: Do you have llamas?
+CA: We have moose. ~.2
+@r7c fit BC
+N: British Columbia. And Nigeria. ^NG
+N: Ninety eight percent. Almost the same size.
+NG: Same size. Better music.
+@r7d fit PI
+N: And the smallest province. Prince Edward Island. Against tiny Brunei. >BN
+BN: This will be easy. !BN
+N: Too big! By one hundred and five square kilometers. *BY 105 KM²
+BN: I have never been too big before!
+CA: Congratulations! <BN
+N: Trinidad and Tobago. ^TT
+N: Ninety one percent.
+TT: Can somebody turn on the sun? ~.2
+@r7e fit LS
+N: Now, into the water. Lake Superior. +reef
+AT: I packed skis. Here I go. >AT !AT
+N: Too big. By one Comoros. *BY ONE COMOROS
+AT: I will stay dry. Thank you. <AT
+N: So, the Czech Republic. ^CZ
+N: Ninety six percent. A whole country, inside one lake.
+N: And Canada shares this lake with the USA.
+NO: Is this the line for my turn? >NO
+N: This is a lake, Norway.
+NO: It is a very wet line. <NO
+N: Is your country smaller than a lake? Tell us in the comments. ~.3
+@r7f fit BF
+N: And Baffin Island. Just one island. With Spain. ^ES
+N: Ninety nine point seven percent!
+ES: It is cold. And there is no dinner at ten.
+CA: Dinner is at five.
+ES: That is still lunch! ~.3
+@r8 moon
+N: The internet says Canada is wider than a planet. +say
+N: Round eight. Bring Mercury! +moon
+MO: Be quick. I live next to the Sun.
+N: Question four. True, or false? +timer3 ~2.6
+N: Mercury is about four thousand nine hundred kilometers across. +mline
+N: Canada is about five thousand five hundred. +aline
+N: True! +true
+CA: Sorry. I did not mean to win.
+N: One more point, if you said true. +pt
+N: But wider is not bigger.
+N: Mercury is a ball. Unroll it, and it covers seven and a half Canadas. +unroll
+CA: Are you cold?
+MO: One side of me is over four hundred degrees.
+CA: You can borrow my hat.
+MO: Your hat is now on fire. ~.3
+@r9 people
+N: Round nine. Forget land. Let's fit people. +card
+N: Today, about forty two million people live here. +now
+N: And a lot of geese. +sheep
+SH: Honk!
+N: Nobody dares to count them.
+CA: I said sorry. He did not.
+N: Now pack him as tight as Bangladesh. +pack
+BD: Excuse me. Coming through. Excuse me.
+N: Almost twelve hundred people in every square kilometer.
+N: So how many people fit? +count ~2.0
+N: Almost twelve billion! +nine
+N: That is everyone on Earth. And three billion more.
+CA: I only have two bathrooms!
+NO: Everyone on Earth? So I am in? >NO
+N: Everyone except you.
+NO: Typical. <NO ~.3
+@fin final
+N: Final round. Smallest first, so the most countries fit. +card
+NO: Now it is my turn! >NO
+N: You are number one hundred and twenty eight.
+NO: I brought a chair. <NO
+N: What was your guess? Last chance. Higher, or lower? +timer3 ~2.6
+N: Bus one. Thirty countries. A quarter of one percent. #30 +bus
+CA: Did somebody come in?
+SM: San Marino. Watch your step, young man.
+N: Bus two. Sixty countries. Six percent. #60 +bus
+N: Bus three. Ninety countries. Twenty six percent. #90 +bus
+IS: Last seat on the bus. Lucky me!
+N: Now, one at a time. One hundred. #100
+N: Greece. Tajikistan. Nepal. Bangladesh. #104
+GR: Who set the heating to two degrees?
+CA: That is summer.
+N: Uruguay. Cambodia. Syria. Fifty four percent. #110
+N: Laos. Romania. Uganda. Seventy percent. #117
+GH: Somebody is sitting on my foot.
+RO: It is a very comfortable foot.
+N: The United Kingdom. And Guinea. #119
+N: And Gabon. #120
+GA: I know how this works. I did the last video.
+N: New Zealand. Burkina Faso. Eighty three percent. #122
+N: Ecuador. Italy. Eighty eight percent. #124
+IT: Who put pineapple on the pizza?
+CA: Sorry. That was me.
+N: It really was. A cook in Ontario says he invented it.
+N: Nobody can move.
+N: Oman. Poland. #126
+N: Ivory Coast. Number one hundred and twenty seven. #127
+N: Ninety eight percent. One gap left. +gap ~.4
+NO: Is it?
+N: Yes, Norway. It is your turn.
+NO: I waited the whole video for this! >NO +try ~.7
+N: Too big. +over
+NO: By how much?
+N: By one Iceland. +brunei
+NO: Iceland?
+IS: Hello. Last seat on the bus.
+N: So, what if Iceland steps outside? +out
+IS: I was just getting warm.
+NO: And now? +try2 ~.7
+N: Still too big. +over2
+N: By one San Marino. +sanm
+SM: But I was here first.
+N: San Marino steps outside. +out2
+NO: Thank you. Mind the door. +swap ~.9
+N: One hundred percent! Exactly! +in
+NO: I'm in! My knees! I'm in!
+N: In our numbers, there is not one square kilometer left.
+IS: It is snowing out here. +rain
+CA: Sorry! Do you want a hat? +umb ~.6
+@ans answer
+N: So, the answer? One hundred and twenty seven countries. +num
+N: That is almost two out of every three on Earth. +six
+CA: Nobody touch the thermostat. ~.4
+@map map
+GL: On the map, he looks like half the planet.
+N: About that. The map stretches the north. Come down here. +down ~.8
+CA: Hey! Where did I go? +small
+GL: Welcome to the club.
+AU: Would you like a hat, my friend? +hat
+CA: I have one. Thank you.
+N: This is his true size, next to Africa. +ask
+N: And Africa can hold three of him! +north ~.6
+@end end
+N: So, how close was your guess? +q
+N: And how many points did you get, out of four? +pts
+N: The goose was in rounds one, three, four, six and seven. +geese
+AU: I said one.
+CA: Sorry, mate.
+BR: My turn! How many countries fit inside me? +ca
+N: Next time.
+NO: I will wait here. ~1.6

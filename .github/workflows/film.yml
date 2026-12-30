@@ -1,0 +1,53 @@
+name: Canada film render
+on:
+  push:
+    branches: [canada-render]
+permissions:
+  contents: read
+concurrency: { group: canada, cancel-in-progress: true }
+env: { COUNT: "20", FRAMES: "21600", Q: "1.5" }
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: { i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          for t in 1 2 3 4; do
+            sudo timeout -k 5 60 apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -q && sudo timeout -k 5 100 apt-get -o Acquire::http::Timeout=15 install -y -q --no-install-recommends ffmpeg libcairo2 fontconfig && break
+            sudo dpkg --configure -a; sleep 3
+          done
+          ffmpeg -version | head -1
+          pip install -q cairocffi==1.7.1 CairoSVG==2.9.1 numpy==2.5.3 opencv-python-headless==5.1.0.95 scipy==1.18.1 shapely==2.2.0
+          mkdir -p ~/.fonts && cp fonts/*.ttf ~/.fonts/ && fc-cache -f && tar xf data.tar.xz
+      - working-directory: film
+        run: |
+          A=$(( ${{ matrix.i }} * FRAMES / COUNT )); B=$(( (${{ matrix.i }} + 1) * FRAMES / COUNT )); M=$(( (A + B) / 2 ))
+          python -W ignore film2.py r $A $M a.h264 & P1=$!
+          python -W ignore film2.py r $M $B b.h264 & P2=$!
+          wait $P1; wait $P2
+          cat a.h264 b.h264 > chunk.h264
+          N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.h264 | head -1 | tr -dc 0-9); echo "frames $N, expected $((B-A))"; test "$N" = "$((B-A))"
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.i }}", path: film/chunk.h264, if-no-files-found: error, retention-days: 1 }
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: parts }
+      - name: Put the silent parts on the result branch
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && for i in $(seq 0 $((COUNT-1))); do mv parts/chunk-$i/chunk.h264 out/$(printf %03d $i).h264; done
+          cd out && echo "${GITHUB_SHA}" > sha.txt && ls -la && git init -q -b canada-film
+          git config user.name render && git config user.email render@users.noreply.github.com
+          git config http.postBuffer 524288000 && git add . && git commit -qm "Rendered Canada film parts (silent)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" canada-film
