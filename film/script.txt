@@ -1,0 +1,251 @@
+@tz tease
+N: Canada swallowed one hundred and twenty seven countries. +rec
+BR: Cute. Watch me beat that. +me
+N: Can he? Let's try to break him. +brk
+N: The USA? +us
+N: All of South America? +sa
+N: Ninety two Portugals? +ptg
+EC: Can I come in? I waited my whole life. +ec
+N: One of these two will cry at the end. +cry
+N: Team Brazil, or Team Canada? Pick one now! +vote ~.2
+@rule rule
+N: Brazil. Eight and a half million square kilometers. +area
+N: Eight rounds against Canada. Then one final. +vs
+CA: Good luck! Oh. Sorry! My hand slipped. +slap
+BR: You slapped me!
+N: And count one thing. How many times does Canada say sorry? +count
+@r1 fit BR
+N: Round one. Who can hold the USA? +card
+N: Canada did it, with room left.
+US: He gave me syrup. >US
+N: Brazil, your turn.
+BR: Breathe in, my friend.
+US: This is my small size! !US
+N: Ten percent too big. *+10%
+US: Ow! He kicked me! <US
+N: Point for Canada! +ptC
+N: Maybe China? >CN
+CN: I will just sit on the edge. !CN
+N: Even bigger. *+14%
+BR: Out! Out! Out! <CN
+N: Australia? ^AU
+N: Ninety percent! He fits! +full
+AU: Do you have spiders?
+BR: The size of a plate.
+AU: I feel at home.
+@r1b fit BR
+N: Now three giants, at the same time! +three
+N: India! ^IN
+N: Argentina! ^AR
+N: And Algeria! ^DZ
+N: Ninety nine percent! Three countries, and he is full. +full
+IN: Nobody move. Nobody breathe.
+AR: Who is standing on my foot?
+DZ: Sorry. That is my desert.
+BR: I will never eat again.
+@r2 nb
+N: Round two. Who has more neighbours? +card
+N: Canada touches the USA. And Denmark, on one tiny rock. +rock
+CA: It is a very nice rock.
+N: And Brazil? Count with me. +go
+N: Uruguay. Argentina. Paraguay. Bolivia. +n4
+N: Peru. Colombia. Venezuela. Guyana. Suriname. +n9
+N: Nine! And number ten is... France. +fr
+FR: Bonjour.
+BR: Why is France in my garden?
+N: French Guiana is France. It even uses the euro. +euro
+N: And the longest border France has? It is not Spain. +long
+N: It is Brazil!
+FR: We never talk about it.
+N: Only two countries down here never touch Brazil. +two
+N: Chile. And him. +ec
+EC: Hello.
+EC: I only want one hug.
+N: Point for Brazil! +ptB
+BR: One, one. Are you sweating, Canada?
+CA: It is minus thirty. Oh. Sorry! My hand slipped again. +slap
+@r3 fill SA
+N: Round three. All of South America, inside Brazil. +card
+N: Eleven countries. Do they fit? Yes, or no? +timer3 ~2.4
+AR: I go first. I am the best.
+BR: At what?
+AR: Everything.
+N: Argentina. Peru. Colombia. Sixty one percent. #3
+N: Bolivia. Venezuela. Chile. Ninety four percent! #6
+CL: I have to lie down sideways.
+N: Paraguay. Ninety eight percent. #7
+EC: Now me? >EC
+N: Come on. Try.
+EC: Here I come! !EC
+N: No. Too big. *TOO BIG
+EC: It is okay. I am used to it. <EC
+N: Remember him. He comes back. +rem
+N: So the answer is no. Did you get it? One point for you. +pt
+N: And Canada? He can hold all of them. +canfit
+CA: There is soup for everyone!
+N: Point for Canada. Two, one. +ptC
+BR: Nobody asked for soup.
+CL: Who threw that shoe?
+AR: Not me. I only throw with my left.
+@r4 dist
+N: Round four. This one sounds fake. +card
+N: Here is the north of Brazil. And here is the south. +ns
+XN: Hello down there!
+XB: Who are you?
+N: Question two. What is closer to the north of Brazil? +ask
+N: A, the south of Brazil. Or B, Canada? +timer3 ~2.4
+N: It is Canada! +ans
+BR: What?
+N: He is so long, Canada is closer than his own feet. +feet
+CA: Hello, neighbour! Sorry! My hand is very long. +slap
+BR: My head is not a drum!
+N: Did you say Canada? One point for you. +pt
+N: And one point for Brazil. Two, two! +ptB
+@r5 ppl
+N: Round five. People! +card
+N: Canada. Forty two million. +ca
+N: Brazil. Two hundred and fourteen million. +br
+CA: That is a lot of birthday cards.
+N: It gets worse. This is only one state. Sao Paulo. +sp
+N: Forty six million. One state beats all of Canada. +beat
+BR: And that is just the traffic jam. +cars
+CA: Can I say sorry to all of them?
+BR: You would need a year.
+N: Point for Brazil! Three, two! +ptB
+@r5b copies PT 92
+N: Quick break. Portugal once ruled him. >PT
+PT: My little boy! You have grown. +two
+N: Now he fits ninety two times. +all
+BR: Who is little now, grandpa?
+@r6 fit MJ
+N: Round six. Who has the bigger island? +card
+N: Brazil has this one. It sits in the mouth of a river. +isl
+N: Switzerland, try it. >CH
+CH: One moment. I must take my shoes off. !CH
+N: Too big. But only by three percent! *BY 3%
+CH: I will write a letter. <CH
+N: Bhutan? ^BT
+N: He fits! +full
+BT: Finally. A beach!
+BR: Is my island not huge?
+CA: Sorry. Mine is twelve times bigger. +baf
+N: Point for Canada. Three, three! +ptC
+BR: I hate how polite he is.
+@r7 river
+N: Round seven. Water! +card
+N: Canada has more lakes than any other country. +lakes
+CA: I ran out of names. That one is called Kevin.
+N: But Brazil has the Amazon. +ama
+N: One fifth of all the river water that reaches the sea comes out of here. +fifth
+N: Look at this swimming pool. An Olympic one. +pool
+N: How many of these can the Amazon fill? +ask ~.5
+N: Eighty! Every single second! +fill
+BR: Blink. There, eighty more. +blink
+N: And guess how many bridges cross the main river in Brazil. +bri ~.8
+N: Zero! +zero
+CA: So how do you visit your mother?
+BR: With a boat. And a sandwich.
+N: Point for Brazil! Four, three! +ptB
+@r8 fill S
+N: Round eight. The letter game! +card
+N: Every country that starts with the letter S. All in one Brazil! +s
+N: Twenty six countries. Yes, or no? +timer3 ~2.4
+N: Sweden, Spain, Somalia. Sudan, and Saudi Arabia! #26
+N: They all fit! Ninety nine point seven percent! +full
+SE: I brought meatballs for everyone.
+SA: Who put sand in the soup?
+ES: That was you, my friend.
+N: Now the letter M. Mexico, Mongolia, Mali, and fifteen more. +m
+BR: Easy. Watch. >MX !MX
+N: Too big! By three percent! +mno
+MX: Maybe we leave the piano at home? <MX
+N: And Canada? He holds the letter M, with room left. +canm
+CA: M is for maple.
+N: Point for Canada. Four, four! +ptC
+BR: Who made these rules? I want to kick them.
+@map map
+N: Stop. Before the final, look at this map. +look
+N: Canada looks like a monster. +mon
+CA: Thank you. I work out.
+N: But flat maps lie. The far north gets stretched. +lie
+N: So let's pull Canada down, next to Brazil. +down
+CA: Oh no. I am shrinking!
+N: That is his real size. +small
+BR: Ha! It was all winter fat!
+N: He is only seventeen percent bigger. +pc
+BR: Then I can win this.
+N: Can he? One round left. Everything counts. +hope
+@fin final
+N: The final. Smallest countries first. The most countries win. +card
+N: Canada has one hundred and twenty seven. That is the number to beat. +target
+BR: I skipped breakfast for this.
+EC: Is it my turn now? >EC
+N: You are number one hundred and twenty three.
+EC: I will wait. I am good at it. <EC
+N: Last chance. Brazil, or Canada? +timer3 ~2.2
+N: Go! Thirty countries. #30 +bus
+LU: I brought sandwiches.
+BE: I brought fries.
+N: Sixty! Seven percent. #60 +bus
+IS: Is there a hot spring in here?
+N: Ninety! Thirty percent. #90 +bus
+BR: This is easy! I am still hungry!
+N: One hundred. Forty four percent. #100
+N: One hundred and eight. Fifty eight. #108
+CA: You look great. Very round. Sorry!
+BR: Quiet!
+N: One hundred and fifteen. Seventy six! #115
+RO: Somebody is singing in here.
+KH: Somebody is standing on my temple.
+GH: It is carnival. Move your hips.
+N: Uganda. The United Kingdom. Guinea. #119
+GB: I do not have hips.
+GN: You do now.
+N: Gabon. New Zealand. Ninety four percent! #121
+BR: I cannot see my feet.
+N: Burkina Faso. One hundred and twenty two. #122
+N: Ninety seven percent. One gap left. +gap ~.3
+N: And look who is next.
+EC: Me? Really me? >EC +try ~.6
+N: Too big. +over
+EC: Of course I am.
+N: Wait. Look how much. +zoom
+N: He misses by two thousand square kilometers. About one Tokyo. +city
+BR: Tokyo? I can move a Tokyo!
+BR: No. I cannot move a Tokyo.
+N: If one tiny country leaves, he is in!
+N: Question three. Who is big enough to help? +vote3
+N: A, Mauritius. Or B, Luxembourg? +timer3 ~2.4
+MU: I will try. Good luck, my friend! +out
+EC: Please. Please. Please. +try2 ~.6
+N: No! Still a tiny bit too big. +over2
+MU: I tried! I am going back in. +back
+EC: Everybody go home. It is fine.
+LU: Hold my sandwich. +out2
+EC: You would do that for me?
+LU: Go and get your hug. +swap ~.9
+N: He is in! Ecuador is in! +in
+EC: I am touching Brazil! I am touching Brazil!
+CL: What about me?
+EC: One hug at a time.
+BR: Welcome home, little brother. +hug
+N: Did you say Luxembourg? That is your last point. +pt
+LU: So... who has my sandwich? +rain ~.3
+@ans answer
+N: The count. Brazil holds one hundred and twenty two. +num
+N: Canada holds one hundred and twenty seven. +canum
+N: Canada wins, by five! +win
+CA: I am so sorry!
+BR: Come here. Oh. Sorry! My foot slipped. +kick
+CA: I deserved that. ~.3
+BR: And I also have five of something. +cups
+N: Five World Cups. More than anyone. And Canada?
+CA: We have a very nice rock. ~.3
+@end end
+N: So, who really won? Team Brazil, or Team Canada? +q
+N: Write your team, and your points out of three. +pts
+EC: I vote for hugs.
+N: And how many times did Canada say sorry? Write your number too. +sorry
+US: My turn! How many countries fit inside me? +ca
+N: Next time.
+LU: Can I come back in now? ~1.2
