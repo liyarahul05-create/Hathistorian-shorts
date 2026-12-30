@@ -25,7 +25,16 @@ jobs:
           done
           timeout 90 npm i --no-audit --no-fund || timeout 90 npm i --no-audit --no-fund
           F=$(cat frames.txt); A=$(( ${{ matrix.i }} * F / COUNT )); B=$(( (${{ matrix.i }} + 1) * F / COUNT ))
-          node render.mjs --out chunk.mp4 --from $A --to $B --width $WIDTH --ss $SS
+          P=4; : > list.txt
+          for k in 0 1 2 3; do
+            X=$(( A + (B-A)*k/P )); Y=$(( A + (B-A)*(k+1)/P ))
+            for t in 1 2 3 4; do
+              timeout 900 node render.mjs --out s$k.mp4 --from $X --to $Y --width $WIDTH --ss $SS > log.txt 2>&1 && break
+              echo "::warning::part $k try $t: $(grep -v s/frame log.txt | tail -c 600 | tr '\n' ' ')"; rm -f s$k.mp4; sleep 3
+            done
+            echo "file s$k.mp4" >> list.txt
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy chunk.mp4
           N=$(ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 chunk.mp4 | tr -dc 0-9); echo "frames $N expected $((B-A))"; test "$N" = "$((B-A))"
       - uses: actions/upload-artifact@v4
         with: { name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1 }
