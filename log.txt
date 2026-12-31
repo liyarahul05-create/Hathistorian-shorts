@@ -1,0 +1,36 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pydub/utils.py:170: RuntimeWarning: Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work
+  warn("Couldn't find ffmpeg or avconv - defaulting to ffmpeg, but may not work", RuntimeWarning)
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:  15%|█▌        | 2/13 [00:00<00:00, 18.83it/s]Fetching 13 files:  85%|████████▍ | 11/13 [00:01<00:00,  8.02it/s]Fetching 13 files: 100%|██████████| 13/13 [00:10<00:00,  1.06s/it]Fetching 13 files: 100%|██████████| 13/13 [00:10<00:00,  1.27it/s]
+Loading weights:   0%|          | 0/313 [00:00<?, ?it/s]Loading weights: 100%|██████████| 313/313 [00:00<00:00, 4913.73it/s]
+Loading weights:   0%|          | 0/527 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 498/527 [00:00<00:00, 4967.31it/s]Loading weights: 100%|██████████| 527/527 [00:00<00:00, 5112.52it/s]
+1 2 1.8 113.3
+1 22 5.72 153.5
+1 42 6.67 163.4
+1 62 6.48 164.4
+1 82 6.16 163.4
+1 102 7.72 174.4
+1 122 7.73 178.5
+1 142 5.63 155.1
+1 162 7.36 176.7
+1 182 7.04 170.5
+1 202 7.32 173.7
+1 222 8.65 190.3
+1 242 4.45 139.7
+1 262 8.95 190.0
+1 282 7.23 170.1
+2 2 1.81 110.8
+2 22 5.59 153.2
+2 42 6.34 163.2
+2 62 6.29 159.9
+2 82 6.12 158.2
+2 102 7.72 177.9
+2 122 7.84 180.0
+2 142 5.62 152.2
+2 162 7.29 169.3
+2 182 7.04 165.5
+2 202 7.0 171.0
+2 222 8.84 189.6
+2 242 4.43 140.0
+2 262 8.88 191.0
+2 282 7.3 174.0
