@@ -1,0 +1,32 @@
+name: Papierreiche render
+on: {push: {branches: [de-render]}}
+permissions: {contents: read}
+concurrency: {group: de-render, cancel-in-progress: true}
+env: {HQ: "1080", FPS: "60", COUNT: "100"}
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg libcairo2 fonts-dejavu-core && mkdir -p ~/.fonts && cp fonts/* ~/.fonts/ && fc-cache -f && fc-list | grep -q Anton && fc-list | grep -q Montserrat
+      - run: bash part.sh ${{ matrix.i }} $COUNT || bash part.sh ${{ matrix.i }} $COUNT
+      - uses: actions/upload-artifact@v4
+        with: {name: "chunk-${{ matrix.i }}", path: chunk.mp4, if-no-files-found: error, retention-days: 1}
+  join:
+    needs: chunk
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          for g in 0 1 2 3 4 5 6 7 8 9; do
+            mkdir o$g; for j in 0 1 2 3 4 5 6 7 8 9; do i=$((g*10+j)); mv parts/chunk-$i/chunk.mp4 o$g/$(printf %03d $i).mp4; done
+            (cd o$g; du -sh .; git init -q -b x; git config user.name render; git config user.email render@users.noreply.github.com; git config http.postBuffer 524288000; git add .; git commit -qm "silent film slices"; git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" x:de-film-$g)
+          done
