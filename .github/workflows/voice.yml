@@ -1,0 +1,17 @@
+name: voice
+on: {push: {branches: [de-voice]}}
+permissions: {contents: write}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {matrix: {k: [1,2,3]}, fail-fast: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q omnivoice==0.2.1 soundfile
+      - run: python v/gen.py ${{ matrix.k }} 2>&1 | tee out.log; mkdir -p out; tail -40 out.log > out/log.txt
+      - run: |
+          cd out && git init -q && git checkout -q -b x && git config user.name bot && git config user.email bot@users.noreply.github.com
+          git add . && git commit -qm voice && git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} x:de-voice-out-${{ matrix.k }}
